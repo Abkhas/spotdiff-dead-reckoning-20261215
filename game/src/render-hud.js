@@ -8,18 +8,20 @@ export function drawTop(c, s) {
   c.fillStyle = '#7dd3d8'; c.font = '12px Georgia';
   c.fillText(`Crossing ${s.crossingIndex + 1}/6 · ${s.crossing.name} · fog ${s.crossing.fog}`, 12, 46);
   // giant counter — the number the whole game turns on
-  c.textAlign = 'right'; c.fillStyle = '#fff7dd'; c.font = 'bold 26px Georgia';
-  c.fillText(`${s.remain} HAZARDS REMAIN · INK ${s.ink}/14 · FUEL ${s.fuel} · HULL ${s.hull} · TIDE ${s.tide}`, W - 12, 32);
+  c.textAlign = 'right'; c.fillStyle = '#fff7dd'; c.font = 'bold 22px Georgia';
+  c.fillText(`${s.remain} HAZARDS REMAIN · INK ${s.ink}/14 · GATES ${s.gates}/30 · FUEL ${s.fuel} · HULL ${s.hull} · TIDE ${s.tide}`, W - 12, 32);
   // headline decision
   c.textAlign = 'center'; c.fillStyle = '#fbbf24'; c.font = 'bold 22px Georgia';
   c.fillText(s.headline, W / 2, 66);
   // tide / timer bar
   const frac = Math.max(0, s.timeLeft / s.timeTotal);
-  c.fillStyle = '#12333d'; c.fillRect(12, 76, W - 24, 9);
-  c.fillStyle = frac < 0.25 ? '#dc2626' : '#2dd4bf'; c.fillRect(12, 76, (W - 24) * frac, 9);
-  c.fillStyle = '#e0fdfa'; c.font = 'bold 11px Georgia'; c.textAlign = 'left';
-  c.fillText(`TIDE ${Math.ceil(s.timeLeft)}s`, 16, 84);
-  c.textAlign = 'right'; c.fillText(`GATES ${s.gates}/30 · ring 12 moved hazards with 14 ink`, W - 16, 84);
+  c.fillStyle = '#12333d'; c.beginPath(); c.roundRect(12, 74, W - 24, 14, 7); c.fill();
+  c.fillStyle = frac < 0.25 ? '#dc2626' : '#14b8a6';
+  c.beginPath(); c.roundRect(12, 74, Math.max(18, (W - 24) * frac), 14, 7); c.fill();
+  c.fillStyle = '#04202a'; c.font = 'bold 12.5px Georgia'; c.textAlign = 'left';
+  c.fillText(`⏳ TIDE ${Math.ceil(s.timeLeft)}s — the fog takes a tide at 0`, 20, 85);
+  c.fillStyle = frac > 0.82 ? '#04202a' : '#a7f3ea'; c.textAlign = 'right';
+  c.fillText('ring the 12 that moved', W - 20, 85);
 }
 
 export function drawBottom(c, s) {
@@ -38,8 +40,8 @@ export function drawBottom(c, s) {
     c.fillStyle = '#a7f3ea'; c.font = '12.5px Georgia';
     c.fillText(r.note, x + 12, y + 49);
   });
-  c.fillStyle = '#cbd5e1'; c.font = 'bold 13.5px Georgia'; c.textAlign = 'center';
-  c.fillText('6 crossings · 72 moved hazards · 288 chart marks · 4 hazard kinds · 30 gates · blind clicking burns ink: wrong mark -1 ink · H sounding hint -1 ink', W / 2, y + 76);
+  c.fillStyle = '#cbd5e1'; c.font = 'bold 15px Georgia'; c.textAlign = 'center';
+  c.fillText('6 crossings · 72 hazards · 288 marks · wrong mark −1 ink', W / 2, y + 77);
 }
 
 export function drawToast(c, s, t) {

@@ -35,7 +35,8 @@ const game = {
                  ((m.y + (side === 'right' ? m.dy : 0)) - y) * 1.15) < 0.055);
     this.ink--;
     if (hit) {
-      hit.found = true; sfx.ring();
+      hit.found = true;
+      hit.foundOrder = this.crossing.hazards.filter(m => m.found).length; sfx.ring();
       this.gates = this.gatesBanked + gatesOpened(this.crossing);
       this.say(`✓ ${hit.kind} MOVED — ringed on both charts · ${this.remain} remain · ink ${this.ink}`);
     } else {
@@ -145,14 +146,14 @@ function stageShot(name) {
   game.fuel = 28; game.hull = 3; game.tide = 2; game.gatesBanked = 10;
   const laneFirst = [...game.crossing.hazards].sort((a, b) =>
     ((b.y + b.dy > 0.46 && b.y + b.dy < 0.72) ? 1 : 0) - ((a.y + a.dy > 0.46 && a.y + a.dy < 0.72) ? 1 : 0));
-  const ring = n => laneFirst.slice(0, n).forEach(m => { m.found = true; });
+  const ring = n => laneFirst.slice(0, n).forEach((m, i) => { m.found = true; m.foundOrder = i + 1; });
   if (name === 'cover') {          // 5 ringed, 7 remain, ink 9/14, lane hazard warned
     // ring 5 that are NOT the warned lane hazard: keep one lane hazard unringed
     const keep = laneHazards(game.crossing)[0];
     game.crossing.hazards.filter(m => m !== keep)
       .sort((a, b) => Math.hypot(b.x + b.dx - keep.x - keep.dx, b.y + b.dy - keep.y - keep.dy)
                     - Math.hypot(a.x + a.dx - keep.x - keep.dx, a.y + a.dy - keep.y - keep.dy))
-      .slice(0, 5).forEach(m => { m.found = true; });
+      .slice(0, 5).forEach((m, i) => { m.found = true; m.foundOrder = i + 1; });
     game.ink = 9; game.warnLane = true; game.timeLeft = 96;
     game.gates = 10 + gatesOpened(game.crossing);
     game.say('✓ WRECK MOVED — ringed on both charts · 7 remain · ink 9', 9999);

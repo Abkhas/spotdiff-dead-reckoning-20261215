@@ -7,8 +7,10 @@
 Two charts of the same harbour, side by side: the **Admiralty Chart of 1897**
 (sepia engraving) and **tonight's sonar sweep** (dark teal). The coastline is
 identical — but **12 hazards have moved**: buoys, wrecks, shoals and rocks.
-Ring them on either chart with **14 ink** (wrong mark −1 ink smudge, sounding
-hint −1 ink), then commit a priced route:
+Ring them on either chart with **14 ink** — found rings are numbered on both
+charts, THE FOG creeps in from the right edge of both, and the short-cut lane
+flags any unringed hazard still in it (−1 hull). Wrong mark −1 ink smudge,
+sounding hint −1 ink. Then commit a priced route:
 
 1. **SHORT CUT — 6 fuel**: an unringed hazard in the lane tears the hull (−1).
 2. **LONG WAY ROUND — 11 fuel**: safe water, dear fuel.
